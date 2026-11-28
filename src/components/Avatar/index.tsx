@@ -8,12 +8,16 @@ export const Avatar = ({
   shape = 'circle',
   size = 'default',
 }) => {
+  const shapeClass = shape === 'square' ? 'avatar-square' : 'avatar-circle';
+
   return (
-    <div className={`avatar ${!avatarSrc ? 'avatar-hidden' : ''}`}>
+    <div
+      className={`avatar ${shapeClass} ${!avatarSrc ? 'avatar-hidden' : ''}`}
+    >
       {avatarSrc ? (
         // @ts-ignore
         <AntdAvatar
-          className={className}
+          className={className ? `${className} ${shapeClass}` : shapeClass}
           src={avatarSrc}
           shape={shape as any}
           size={size as any}

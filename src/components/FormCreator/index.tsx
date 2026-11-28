@@ -3,6 +3,7 @@ import { Form, Input, InputNumber, Button, Checkbox, Select } from 'antd';
 import { FormItemProps } from 'antd/lib/form';
 import _ from 'lodash-es';
 import { ColorPicker } from './ColorPicker';
+import { ImgUpload } from './ImgUpload';
 import { FormattedMessage } from 'react-intl';
 
 type Props = {
@@ -41,6 +42,8 @@ const FormItemComponentMap = (type: string) => (
       return <Input.TextArea {...props} />;
     case 'color-picker':
       return <ColorPicker {...props} />;
+    case 'img-upload':
+      return <ImgUpload {...props} />;
     default:
       return <Input />;
   }

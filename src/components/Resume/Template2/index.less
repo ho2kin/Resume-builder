@@ -102,6 +102,37 @@
     height: 84px;
   }
 
+  // 圆形头像：显示尺寸略微放大
+  .basic-info .avatar.avatar-circle {
+    width: 96px;
+    height: 96px;
+  }
+
+  // 方形头像：高度拉伸，上端与姓名、下端与左侧信息块等高
+  .basic-info .avatar.avatar-square {
+    height: auto;
+    min-height: 84px;
+    align-self: stretch;
+    display: flex;
+
+    > .ant-avatar {
+      position: relative;
+      height: auto;
+      align-self: stretch;
+
+      // 图片绝对定位填充，不参与行高计算，
+      // 保证行高由左侧信息块决定，头像上下两端与信息块等高
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
   .basic-info .name {
     margin: 0 0 8px 4px;
     font-size: 24px;

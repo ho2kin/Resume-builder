@@ -95,7 +95,7 @@ export const CONTENT_OF_MODULE = ({ intl }) => {
         },
       },
       {
-        type: 'input',
+        type: 'img-upload',
         attributeId: 'src',
         displayName: intl.formatMessage({ id: '头像地址' }),
         cfg: {
